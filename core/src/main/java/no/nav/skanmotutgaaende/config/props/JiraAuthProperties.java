@@ -1,17 +1,16 @@
 package no.nav.skanmotutgaaende.config.props;
 
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 @Validated
-@ConfigurationProperties("jira")
+@ConfigurationProperties("jira.cloud")
 public record JiraAuthProperties(
-		@NotEmpty String username,
-		@NotEmpty String password
+		@NotBlank String accessToken
 ) {
 	@Override
 	public String toString() {
-		return "username=" + username + ", password=****";
+		return "accessToken=****";
 	}
 }
