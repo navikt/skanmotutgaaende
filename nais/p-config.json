@@ -1,6 +1,6 @@
 {
   "SKANMOTUTGAAENDE_SECRET" : "skanmotutgaaende",
-  "SKANMOTUTGAAENDE_JIRA_URL": "https://jira.adeo.no",
+  "SKANMOTUTGAAENDE_JIRA_URL": "https://api.atlassian.com/ex/jira/7d29ce94-ede7-477f-8778-47676cd6d42f",
   "SKANMOTUTGAAENDE_SLACK_VARSEL_CRON": "0 45 10 * * MON-FRI",
   "SKANMOTUTGAAENDE_ENDPOINTS_DOKARKIV_URL": "http://dokarkiv.teamdokumenthandtering.svc.nais.local/rest",
   "SKANMOTUTGAAENDE_ENDPOINTS_DOKARKIV_SCOPE": "api://prod-fss.teamdokumenthandtering.dokarkiv/.default",

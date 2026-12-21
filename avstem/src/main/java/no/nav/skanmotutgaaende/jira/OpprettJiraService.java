@@ -17,7 +17,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import static java.time.DayOfWeek.MONDAY;
-import static no.nav.dok.jiracore.config.JiraConstant.ANSVARLIG_TEAM_FAGPOST;
 import static no.nav.skanmotutgaaende.mdc.MDCConstants.EXCHANGE_AVSTEMT_DATO;
 import static org.apache.camel.Exchange.FILE_NAME_ONLY;
 
@@ -60,12 +59,11 @@ public class OpprettJiraService {
 	}
 
 	private JiraResponse opprettJiraForManglendeAvstemmingsfil(LocalDate avstemmingsfilDato) {
-		return jiraService.opprettJiraIKTOppgave(JiraRequest.builder()
+		return jiraService.opprettJiraMMAOppgave(JiraRequest.builder()
 						.summary("Skanmotutgaaende: Avstemmingfil mangler for " + avstemmingsfilDato)
 						.description("Skanmotutgaaende fant ikke avstemmingsfil for " + avstemmingsfilDato + ". Undersøk tilfellet og kontakt evt. Iron Mountain.")
 						.labels(LABEL)
-						.build(),
-				ANSVARLIG_TEAM_FAGPOST);
+						.build());
 	}
 
 	private JiraResponse opprettJiraForAvstemmingsfil(byte[] csvByte, Integer antallAvstemt, Integer antallFeilet, LocalDate avstemmingsfilDato) {
@@ -77,7 +75,7 @@ public class OpprettJiraService {
 				.avstemmingsfilDato(avstemmingsfilDato)
 				.build();
 
-		JiraResponse jiraResponse = jiraService.opprettJiraIKTOppgave(jiraRequest, ANSVARLIG_TEAM_FAGPOST);
+		JiraResponse jiraResponse = jiraService.opprettJiraMMAOppgave(jiraRequest);
 		jiraClient.leggTilVedlegg(jiraResponse.jiraIssueKey(), jiraRequest);
 
 		return jiraResponse;

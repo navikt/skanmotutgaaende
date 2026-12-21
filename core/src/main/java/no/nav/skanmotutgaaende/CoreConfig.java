@@ -19,7 +19,6 @@ import java.time.ZoneId;
 
 @ComponentScan
 @Configuration
-@Slf4j
 public class CoreConfig {
 
 	public static final ZoneId NORGE_ZONE = ZoneId.of("Europe/Oslo");
@@ -42,7 +41,7 @@ public class CoreConfig {
 	@Bean
 	public JiraClient jiraClient(SkanmotutgaaendeProperties properties, JiraAuthProperties jiraAuthProperties) {
 		return new JiraClient(JiraProperties.builder()
-				.jiraServiceUser(new JiraServiceUser(jiraAuthProperties.username(), jiraAuthProperties.password()))
+				.jiraServiceUser(new JiraServiceUser(jiraAuthProperties.accessToken()))
 				.url(properties.getJira().getUrl())
 				.build());
 	}

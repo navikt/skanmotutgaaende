@@ -73,5 +73,5 @@ spec:
   envFrom:
     - secret: {{ SKANMOTUTGAAENDE_SECRET }}
     - secret: slack-alerts
-    - secret: jira-service-user
+    - secret: jira-cloud
     - configmap: skanmotutgaaende

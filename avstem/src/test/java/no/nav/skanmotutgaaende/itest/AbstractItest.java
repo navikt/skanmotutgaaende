@@ -28,9 +28,10 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 public abstract class AbstractItest {
 
 	public static final String URL_DOKARKIV_AVSTEMREFERANSER = "/rest/internal/avstemReferanser";
-	public static final String JIRA_OPPRETTE_URL = "/rest/api/2/issue";
-	public static final String JIRA_VEDLEGG_URL = "/rest/api/2/issue/IKT-134/attachments";
-	public static final String JIRA_PROJECT_URL = "/rest/api/2/project/IKT";
+	public static final String JIRA_SAK_ID = "MMA-134";
+	public static final String JIRA_OPPRETTE_URL = "/rest/api/3/issue";
+	public static final String JIRA_VEDLEGG_URL = "/rest/api/3/issue/" + JIRA_SAK_ID + "/attachments";
+	public static final String JIRA_PROJECT_URL = "/rest/api/3/project/MMA";
 
 	public void setUpStubs() {
 		stubAzureToken();
@@ -64,14 +65,14 @@ public abstract class AbstractItest {
 	}
 
 	public static void jiraHappyGetIssue() {
-		stubFor(get(urlMatching(JIRA_OPPRETTE_URL + "/IKT-134"))
+		stubFor(get(urlMatching(JIRA_OPPRETTE_URL + "/" + JIRA_SAK_ID))
 				.willReturn(aResponse().withStatus(OK.value())
 						.withHeader(CONTENT_TYPE, APPLICATION_JSON_VALUE)
 						.withBodyFile("jira/jiraresponse.json")));
 	}
 
 	public static void jiraHappyUpdateSak() {
-		stubFor(post(urlMatching(JIRA_OPPRETTE_URL + "/IKT-134/transitions"))
+		stubFor(post(urlMatching(JIRA_OPPRETTE_URL + "/" + JIRA_SAK_ID + "/transitions"))
 				.willReturn(aResponse().withStatus(HttpStatus.NO_CONTENT.value())
 						.withHeader(CONTENT_TYPE, APPLICATION_JSON_VALUE)));
 	}
